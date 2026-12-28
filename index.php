@@ -1,10 +1,22 @@
+<?php
+require __DIR__ . '/includes/db.php';
+
+$libelles = ['citadine' => 'Citadine', 'berline' => 'Berline', 'suv' => 'SUV'];
+try {
+    $vehicules = db()->query('SELECT * FROM vehicules WHERE disponible = TRUE ORDER BY categorie, prix_jour')->fetchAll();
+} catch (PDOException $erreur) {
+    error_log($erreur->getMessage());
+    $vehicules = [];
+}
+$prixMin = $vehicules ? (int) min(array_column($vehicules, 'prix_jour')) : null;
+?>
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anfa Location — Location de voitures à Casablanca</title>
-  <meta name="description" content="Citadines, berlines et SUV à louer à Casablanca, dès 250 DH par jour. Retrait à l'aéroport Mohammed V, à Casa-Voyageurs ou en agence.">
+  <meta name="description" content="Citadines, berlines et SUV à louer à Casablanca<?= $prixMin ? ", dès $prixMin DH par jour" : '' ?>. Retrait à l'aéroport Mohammed V, à Casa-Voyageurs ou en agence.">
   <meta name="theme-color" content="#8C2318">
   <link rel="preload" href="fonts/el-messiri.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +27,7 @@
 
   <header class="entete">
     <div class="cadre entete__rang">
-      <a class="marque" href="index.html">anfa<span>location</span></a>
+      <a class="marque" href="index.php">anfa<span>location</span></a>
       <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="menu" aria-label="Navigation principale">
         <a href="#vehicules">Véhicules</a>
@@ -31,7 +43,7 @@
       <div class="cadre ouverture__grille">
         <div class="ouverture__texte">
           <h1>Le Maroc commence au bout de vos clés.</h1>
-          <p>Citadines, berlines et SUV à louer à Casablanca, dès 250 DH par jour.</p>
+          <p>Citadines, berlines et SUV à louer à Casablanca<?= $prixMin ? ", dès $prixMin DH par jour" : '' ?>.</p>
           <a class="bouton bouton--safran" href="#vehicules">Choisir ma voiture</a>
         </div>
         <div class="ouverture__tableau">
@@ -75,114 +87,23 @@
         </div>
       </div>
       <div class="flotte">
-        <article class="voiture" data-categorie="citadine" data-prix="250" data-nom="Dacia Sandero">
-          <div class="voiture__scene"><img src="img/cars/sandero.webp" alt="Dacia Sandero" loading="lazy"></div>
+<?php foreach ($vehicules as $v): ?>
+        <article class="voiture" data-categorie="<?= e($v['categorie']) ?>" data-prix="<?= (float) $v['prix_jour'] ?>" data-nom="<?= e($v['nom']) ?>">
+          <div class="voiture__scene"><img src="<?= e($v['image']) ?>" alt="<?= e($v['nom']) ?>" loading="lazy"></div>
           <div class="voiture__tete">
-            <h3>Dacia Sandero</h3>
-            <p class="prix"><strong>250</strong> DH <span>/ jour</span></p>
+            <h3><?= e($v['nom']) ?></h3>
+            <p class="prix"><strong><?= (float) $v['prix_jour'] ?></strong> DH <span>/ jour</span></p>
           </div>
-          <p class="voiture__specs">Citadine · 5 places · Manuelle · Essence</p>
+          <p class="voiture__specs"><?= $libelles[$v['categorie']] ?> · <?= (int) $v['places'] ?> places · <?= e(ucfirst($v['boite'])) ?> · <?= e(ucfirst($v['carburant'])) ?></p>
           <div class="voiture__pied">
             <p class="total" hidden></p>
             <button type="button" class="choisir">Réserver</button>
           </div>
         </article>
-        <article class="voiture" data-categorie="citadine" data-prix="300" data-nom="Renault Clio 5">
-          <div class="voiture__scene"><img src="img/cars/clio.webp" alt="Renault Clio 5" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Renault Clio 5</h3>
-            <p class="prix"><strong>300</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">Citadine · 5 places · Manuelle · Essence</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="citadine" data-prix="350" data-nom="Peugeot 208">
-          <div class="voiture__scene"><img src="img/cars/p208.webp" alt="Peugeot 208" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Peugeot 208</h3>
-            <p class="prix"><strong>350</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">Citadine · 5 places · Automatique · Essence</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="berline" data-prix="280" data-nom="Dacia Logan">
-          <div class="voiture__scene"><img src="img/cars/logan.webp" alt="Dacia Logan" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Dacia Logan</h3>
-            <p class="prix"><strong>280</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">Berline · 5 places · Manuelle · Diesel</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="berline" data-prix="320" data-nom="Peugeot 301">
-          <div class="voiture__scene"><img src="img/cars/p301.webp" alt="Peugeot 301" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Peugeot 301</h3>
-            <p class="prix"><strong>320</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">Berline · 5 places · Manuelle · Diesel</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="berline" data-prix="400" data-nom="Hyundai Accent">
-          <div class="voiture__scene"><img src="img/cars/accent.webp" alt="Hyundai Accent" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Hyundai Accent</h3>
-            <p class="prix"><strong>400</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">Berline · 5 places · Automatique · Essence</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="suv" data-prix="450" data-nom="Dacia Duster">
-          <div class="voiture__scene"><img src="img/cars/duster.webp" alt="Dacia Duster" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Dacia Duster</h3>
-            <p class="prix"><strong>450</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">SUV · 5 places · Manuelle · Diesel</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="suv" data-prix="700" data-nom="Hyundai Tucson">
-          <div class="voiture__scene"><img src="img/cars/tucson.webp" alt="Hyundai Tucson" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Hyundai Tucson</h3>
-            <p class="prix"><strong>700</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">SUV · 5 places · Automatique · Diesel</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
-        <article class="voiture" data-categorie="suv" data-prix="750" data-nom="Kia Sportage">
-          <div class="voiture__scene"><img src="img/cars/sportage.webp" alt="Kia Sportage" loading="lazy"></div>
-          <div class="voiture__tete">
-            <h3>Kia Sportage</h3>
-            <p class="prix"><strong>750</strong> DH <span>/ jour</span></p>
-          </div>
-          <p class="voiture__specs">SUV · 5 places · Automatique · Hybride</p>
-          <div class="voiture__pied">
-            <p class="total" hidden></p>
-            <button type="button" class="choisir">Réserver</button>
-          </div>
-        </article>
+<?php endforeach; ?>
+<?php if (!$vehicules): ?>
+        <p>Le catalogue est momentanément indisponible. Réessayez dans quelques minutes.</p>
+<?php endif; ?>
       </div>
     </section>
 
