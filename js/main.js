@@ -47,7 +47,7 @@ function afficherTotaux() {
   $$('.voiture').forEach(v => {
     $('.total', v).textContent = (v.dataset.prix * jours).toLocaleString('fr-FR') + ' DH pour ' + duree;
   });
-  message.textContent = 'Prix affichés pour ' + duree + ', retrait : ' + lieu.value + '.';
+  message.textContent = 'Prix affichés pour ' + duree + ', retrait : ' + lieu.selectedOptions[0].text + '.';
   return true;
 }
 form.addEventListener('submit', e => {
@@ -63,7 +63,7 @@ $$('[data-filtre]').forEach(b => b.addEventListener('click', () => {
   });
 }));
 
-// Demande de réservation (démonstration : l'envoi arrivera avec PHP)
+// Demande de réservation (enregistrée par reservation.php)
 const fenetre = $('#reservation');
 const demande = $('#demande');
 const confirmation = $('.confirmation', fenetre);
@@ -73,21 +73,35 @@ $$('.choisir').forEach(b => b.addEventListener('click', () => {
   const v = b.closest('.voiture');
   $('#reservation-titre').textContent = v.dataset.nom;
   $('#res-image').src = $('img', v).getAttribute('src');
-  $('#res-lieu').textContent = lieu.value;
+  $('#res-lieu').textContent = lieu.selectedOptions[0].text;
   $('#res-dates').textContent = 'Du ' + jourMois(depart.value) + ' au ' + jourMois(retour.value);
   $('#res-total').textContent = $('.total', v).textContent;
   demande.reset();
+  demande.elements.vehicule_id.value = v.dataset.id;
   demande.hidden = false;
   confirmation.hidden = true;
   fenetre.showModal();
 }));
 $('.fermer', fenetre).addEventListener('click', () => fenetre.close());
 fenetre.addEventListener('click', e => { if (e.target === fenetre) fenetre.close(); });
-demande.addEventListener('submit', e => {
+demande.addEventListener('submit', async e => {
   e.preventDefault();
-  demande.hidden = true;
+  const envoyer = $('button', demande);
+  const donnees = new FormData(demande);
+  for (const champ of [depart, retour, lieu]) donnees.set(champ.name, champ.value);
+  envoyer.disabled = true;
+  let ok = false;
+  let texte = 'Connexion impossible. Vérifiez votre réseau puis réessayez.';
+  try {
+    const reponse = await fetch('reservation.php', { method: 'POST', body: donnees });
+    texte = (await reponse.json()).message;
+    ok = reponse.ok;
+  } catch {}
+  envoyer.disabled = false;
+  demande.hidden = ok;
   confirmation.hidden = false;
-  confirmation.textContent = 'Merci ' + demande.elements.nom.value.trim() + '. Ceci est une démonstration : la demande n\'est pas encore envoyée à l\'agence.';
+  confirmation.classList.toggle('erreur', !ok);
+  confirmation.textContent = texte;
 });
 
 // Destinations

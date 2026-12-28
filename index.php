@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/db.php';
+require __DIR__ . '/includes/securite.php';
 
 $libelles = ['citadine' => 'Citadine', 'berline' => 'Berline', 'suv' => 'SUV'];
 try {
@@ -58,9 +59,9 @@ $prixMin = $vehicules ? (int) min(array_column($vehicules, 'prix_jour')) : null;
         <label class="champ champ--lieu">
           <span>Lieu de retrait</span>
           <select name="lieu">
-            <option>Aéroport Mohammed V</option>
-            <option>Gare Casa-Voyageurs</option>
-            <option>Agence, boulevard d'Anfa</option>
+            <option value="aeroport">Aéroport Mohammed V</option>
+            <option value="gare">Gare Casa-Voyageurs</option>
+            <option value="agence">Agence, boulevard d'Anfa</option>
           </select>
         </label>
         <label class="champ">
@@ -88,7 +89,7 @@ $prixMin = $vehicules ? (int) min(array_column($vehicules, 'prix_jour')) : null;
       </div>
       <div class="flotte">
 <?php foreach ($vehicules as $v): ?>
-        <article class="voiture" data-categorie="<?= e($v['categorie']) ?>" data-prix="<?= (float) $v['prix_jour'] ?>" data-nom="<?= e($v['nom']) ?>">
+        <article class="voiture" data-id="<?= (int) $v['id'] ?>" data-categorie="<?= e($v['categorie']) ?>" data-prix="<?= (float) $v['prix_jour'] ?>" data-nom="<?= e($v['nom']) ?>">
           <div class="voiture__scene"><img src="<?= e($v['image']) ?>" alt="<?= e($v['nom']) ?>" loading="lazy"></div>
           <div class="voiture__tete">
             <h3><?= e($v['nom']) ?></h3>
@@ -164,6 +165,7 @@ $prixMin = $vehicules ? (int) min(array_column($vehicules, 'prix_jour')) : null;
       <p class="marque">anfa<span>location</span></p>
       <p>Projet d'étude. Agence, prix et coordonnées fictifs.</p>
       <a href="credits.html">Crédits photos</a>
+      <a href="connexion.php">Espace agence</a>
     </div>
   </footer>
 
@@ -178,7 +180,9 @@ $prixMin = $vehicules ? (int) min(array_column($vehicules, 'prix_jour')) : null;
         <div><dt>Total</dt><dd id="res-total"></dd></div>
       </dl>
       <form id="demande">
-        <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
+        <?= champ_jeton() ?>
+        <input type="hidden" name="vehicule_id">
+        <label>Nom et prénom<input name="nom" autocomplete="name" maxlength="100" required></label>
         <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
         <button class="bouton" type="submit">Envoyer la demande</button>
       </form>
