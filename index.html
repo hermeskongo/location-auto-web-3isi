@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anfa Location — Location de voitures à Casablanca</title>
+  <meta name="description" content="Citadines, berlines et SUV à louer à Casablanca, dès 250 DH par jour. Retrait à l'aéroport Mohammed V, à Casa-Voyageurs ou en agence.">
+  <meta name="theme-color" content="#8C2318">
+  <link rel="preload" href="fonts/el-messiri.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="cadre entete__rang">
+      <a class="marque" href="index.html">anfa<span>location</span></a>
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Navigation principale">
+        <a href="#vehicules">Véhicules</a>
+        <a href="#route">Destinations</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#agence">Agence</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="ouverture">
+      <div class="cadre ouverture__grille">
+        <div class="ouverture__texte">
+          <h1>Le Maroc commence au bout de vos clés.</h1>
+          <p>Citadines, berlines et SUV à louer à Casablanca, dès 250 DH par jour.</p>
+          <a class="bouton bouton--safran" href="#vehicules">Choisir ma voiture</a>
+        </div>
+        <div class="ouverture__tableau">
+          <div class="arche"><img src="img/kasbah.webp" alt="Les kasbahs ocre d'Aït Benhaddou sous un ciel bleu" fetchpriority="high"></div>
+          <img class="ouverture__voiture" src="img/cars/duster.webp" alt="Dacia Duster orange">
+        </div>
+      </div>
+    </section>
+
+    <div class="cadre">
+      <form class="recherche" id="recherche" novalidate>
+        <label class="champ champ--lieu">
+          <span>Lieu de retrait</span>
+          <select name="lieu">
+            <option>Aéroport Mohammed V</option>
+            <option>Gare Casa-Voyageurs</option>
+            <option>Agence, boulevard d'Anfa</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span>Départ</span>
+          <input type="date" name="depart" required>
+        </label>
+        <label class="champ">
+          <span>Retour</span>
+          <input type="date" name="retour" required>
+        </label>
+        <button class="bouton" type="submit">Voir les prix</button>
+        <p class="recherche__message" role="status"></p>
+      </form>
+    </div>
+
+    <section class="section cadre" id="vehicules">
+      <div class="section__tete">
+        <h2>Nos véhicules</h2>
+        <div class="filtres" role="group" aria-label="Filtrer par catégorie">
+          <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+          <button type="button" data-filtre="citadine" aria-pressed="false">Citadines</button>
+          <button type="button" data-filtre="berline" aria-pressed="false">Berlines</button>
+          <button type="button" data-filtre="suv" aria-pressed="false">SUV</button>
+        </div>
+      </div>
+      <div class="flotte">
+        <article class="voiture" data-categorie="citadine" data-prix="250" data-nom="Dacia Sandero">
+          <div class="voiture__scene"><img src="img/cars/sandero.webp" alt="Dacia Sandero" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Dacia Sandero</h3>
+            <p class="prix"><strong>250</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">Citadine · 5 places · Manuelle · Essence</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="citadine" data-prix="300" data-nom="Renault Clio 5">
+          <div class="voiture__scene"><img src="img/cars/clio.webp" alt="Renault Clio 5" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Renault Clio 5</h3>
+            <p class="prix"><strong>300</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">Citadine · 5 places · Manuelle · Essence</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="citadine" data-prix="350" data-nom="Peugeot 208">
+          <div class="voiture__scene"><img src="img/cars/p208.webp" alt="Peugeot 208" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Peugeot 208</h3>
+            <p class="prix"><strong>350</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">Citadine · 5 places · Automatique · Essence</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="berline" data-prix="280" data-nom="Dacia Logan">
+          <div class="voiture__scene"><img src="img/cars/logan.webp" alt="Dacia Logan" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Dacia Logan</h3>
+            <p class="prix"><strong>280</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">Berline · 5 places · Manuelle · Diesel</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="berline" data-prix="320" data-nom="Peugeot 301">
+          <div class="voiture__scene"><img src="img/cars/p301.webp" alt="Peugeot 301" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Peugeot 301</h3>
+            <p class="prix"><strong>320</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">Berline · 5 places · Manuelle · Diesel</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="berline" data-prix="400" data-nom="Hyundai Accent">
+          <div class="voiture__scene"><img src="img/cars/accent.webp" alt="Hyundai Accent" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Hyundai Accent</h3>
+            <p class="prix"><strong>400</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">Berline · 5 places · Automatique · Essence</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="suv" data-prix="450" data-nom="Dacia Duster">
+          <div class="voiture__scene"><img src="img/cars/duster.webp" alt="Dacia Duster" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Dacia Duster</h3>
+            <p class="prix"><strong>450</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">SUV · 5 places · Manuelle · Diesel</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="suv" data-prix="700" data-nom="Hyundai Tucson">
+          <div class="voiture__scene"><img src="img/cars/tucson.webp" alt="Hyundai Tucson" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Hyundai Tucson</h3>
+            <p class="prix"><strong>700</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">SUV · 5 places · Automatique · Diesel</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+        <article class="voiture" data-categorie="suv" data-prix="750" data-nom="Kia Sportage">
+          <div class="voiture__scene"><img src="img/cars/sportage.webp" alt="Kia Sportage" loading="lazy"></div>
+          <div class="voiture__tete">
+            <h3>Kia Sportage</h3>
+            <p class="prix"><strong>750</strong> DH <span>/ jour</span></p>
+          </div>
+          <p class="voiture__specs">SUV · 5 places · Automatique · Hybride</p>
+          <div class="voiture__pied">
+            <p class="total" hidden></p>
+            <button type="button" class="choisir">Réserver</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cadre etapes" aria-labelledby="etapes-titre">
+      <h2 id="etapes-titre">Réserver en trois gestes</h2>
+      <ol>
+        <li><h3>Vos dates</h3><p>Indiquez le lieu de retrait, le départ et le retour.</p></li>
+        <li><h3>Votre voiture</h3><p>Le prix total s'affiche sur chaque modèle, avant de choisir.</p></li>
+        <li><h3>Vos clés</h3><p>Présentez votre pièce d'identité et votre permis, puis partez.</p></li>
+      </ol>
+    </section>
+
+    <div class="frise" aria-hidden="true"></div>
+
+    <section class="route" id="route" aria-labelledby="route-titre">
+      <div class="cadre">
+        <h2 id="route-titre">Depuis Casablanca</h2>
+        <p class="route__intro">Choisissez une ville pour voir la distance et le temps de route.</p>
+        <ol class="route__ligne">
+          <li style="--km:0" class="route__depart"><span>Casablanca</span></li>
+          <li style="--km:90"><button type="button" aria-pressed="false" data-km="90" data-duree="1 h 15" data-conseil="Une citadine suffit pour l'aller-retour dans la journée.">Rabat</button></li>
+          <li style="--km:240"><button type="button" aria-pressed="true" data-km="240" data-duree="2 h 45" data-conseil="Une berline pour rouler à l'aise sur l'autoroute.">Marrakech</button></li>
+          <li style="--km:295"><button type="button" aria-pressed="false" data-km="295" data-duree="3 h 15" data-conseil="Une berline diesel, sobre sur les longs trajets.">Fès</button></li>
+          <li style="--km:340"><button type="button" aria-pressed="false" data-km="340" data-duree="3 h 45" data-conseil="Une berline diesel, avec un grand coffre.">Tanger</button></li>
+          <li style="--km:460"><button type="button" aria-pressed="false" data-km="460" data-duree="5 h" data-conseil="Un SUV, surtout si vous continuez vers la montagne ou le sud.">Agadir</button></li>
+        </ol>
+        <div class="route__detail" aria-live="polite">
+          <p class="route__chiffre"><strong id="route-km">240</strong> km</p>
+          <p class="route__chiffre"><strong id="route-duree">2 h 45</strong> de route</p>
+          <p id="route-conseil">Une berline pour rouler à l'aise sur l'autoroute.</p>
+        </div>
+        <p class="route__note">Distances et durées approximatives, par la route.</p>
+      </div>
+    </section>
+
+    <section class="section cadre conditions" id="conditions">
+      <h2>Avant de réserver</h2>
+      <dl>
+        <div><dt>Qui peut louer</dt><dd>Toute personne de 21 ans ou plus, avec un permis de conduire depuis au moins un an.</dd></div>
+        <div><dt>Documents à présenter</dt><dd>Carte nationale ou passeport, et permis de conduire.</dd></div>
+        <div><dt>Ce qui est compris</dt><dd>Kilométrage illimité, assurance et assistance en cas de panne.</dd></div>
+        <div><dt>Annulation</dt><dd>Gratuite jusqu'à 48 heures avant le départ.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section cadre agence" id="agence">
+      <h2>Passez nous voir</h2>
+      <div class="agence__grille">
+        <div><h3>Adresse</h3><p>Boulevard d'Anfa<br>Casablanca</p></div>
+        <div><h3>Horaires</h3><p>Du lundi au samedi, de 8 h à 20 h<br>Dimanche, de 9 h à 13 h</p></div>
+        <div><h3>Téléphone</h3><p>05 22 00 00 00<br>Numéro fictif, projet d'étude</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="cadre pied__rang">
+      <p class="marque">anfa<span>location</span></p>
+      <p>Projet d'étude. Agence, prix et coordonnées fictifs.</p>
+      <a href="credits.html">Crédits photos</a>
+    </div>
+  </footer>
+
+  <dialog id="reservation" aria-labelledby="reservation-titre">
+    <button type="button" class="fermer" aria-label="Fermer">×</button>
+    <div class="dialogue__scene"><img id="res-image" src="img/cars/sandero.webp" alt=""></div>
+    <div class="dialogue__corps">
+      <h2 id="reservation-titre">Réserver</h2>
+      <dl class="recap">
+        <div><dt>Retrait</dt><dd id="res-lieu"></dd></div>
+        <div><dt>Dates</dt><dd id="res-dates"></dd></div>
+        <div><dt>Total</dt><dd id="res-total"></dd></div>
+      </dl>
+      <form id="demande">
+        <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+        <button class="bouton" type="submit">Envoyer la demande</button>
+      </form>
+      <p class="confirmation" role="status" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
